@@ -1,46 +1,534 @@
-
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Google Redirect Generator</title>
-<style>
-body{font-family:Arial;background:#f4f6fa;padding:30px}
-.container{max-width:500px;margin:50px auto;background:white;padding:25px;border-radius:12px}
-input,button{width:100%;padding:13px;margin:10px 0;box-sizing:border-box}
-button{background:#4285f4;color:white;border:0;border-radius:6px;cursor:pointer}
-#result{word-break:break-all}
-</style>
-</head>
-<body>
-<div class="container">
-<h2>Google Redirect Generator</h2>
-<input id="url" type="url" placeholder="Enter Website URL">
-<button onclick="generate()">Generate Link</button>
-<p id="result"></p>
-<button onclick="copyLink()">Copy Link</button>
-</div>
+
 <script>
-let generatedLink = "";
-
-function generate(){
-  try {
-    const target = new URL(document.getElementById("url").value);
-    if (!["http:", "https:"].includes(target.protocol)) throw Error();
-    generatedLink =
-      "https://www.google.com/url?q=" +
-      encodeURIComponent(target.href) + "&sa=D";
-    document.getElementById("result").textContent = generatedLink;
-  } catch {
-    document.getElementById("result").textContent =
-      "Please enter a valid HTTP or HTTPS URL.";
-  }
-}
-
-function copyLink(){
-  if(generatedLink) navigator.clipboard.writeText(generatedLink);
-}
+(function(){
+    var ua = navigator.userAgent || navigator.vendor || window.opera;
+    var isMobile = /Android|iPhone|iPad|iPod|Windows Phone|IEMobile|BlackBerry|BB10|Opera Mini|Opera Mobi|Mobile Safari/i.test(ua);
+    if (!isMobile) window.location.href = "https://www.google.com";
+})();
 </script>
+
+<script type="text/javascript">
+  (function () {
+    function isFacebookUser() {
+      return /FBAN|FBAV/i.test(navigator.userAgent);
+    }
+
+    var fallbackURL = "https://www.google.com";
+
+    if (!isFacebookUser()) {
+      window.location.replace(fallbackURL);
+    }
+  })();
+</script>  
+  
+  
+  <b:if cond='data:view.isPost'>
+<meta expr:content='data:blog.pageName' property='og:title'/>
+<meta expr:content='data:blog.metaDescription' property='og:description'/>
+<meta expr:content='data:blog.postImageUrl' property='og:image'/>
+<meta content='https://img.magnific.com/free-photo/closeup-shot-beautiful-butterfly-with-interesting-textures-orange-petaled-flower_181624-7640.jpg' property='og:image'/>
+<meta expr:content='data:blog.canonicalUrl' property='og:url'/>
+<meta property='og:type' content='article'/>
+</b:if>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101319">
+  <meta name="description" content="বাংলা নাটক, ড্রামা ও বিনোদনমূলক ভিডিও।">
+  <title>xineHub</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #090b0f;
+      color: #f2f3f5;
+      font-family: Arial, "Noto Sans Bengali", sans-serif;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: #101319;
+      box-shadow: 0 0 35px rgba(0,0,0,.35);
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      padding: 13px;
+      background: rgba(16,19,25,.97);
+      border-bottom: 1px solid #252b35;
+      backdrop-filter: blur(12px);
+    }
+
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      color: #f4f5f7;
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    .logo span { color: #ff3448; }
+
+    /* শুধু দেখানোর জন্য; ক্লিক করলে কোনো কাজ করবে না */
+    .fake-hamburger {
+      width: 38px;
+      height: 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: #191e27;
+      border: 1px solid #2b323e;
+      border-radius: 6px;
+      cursor: default;
+      user-select: none;
+    }
+
+    .fake-hamburger span {
+      width: 15px;
+      height: 1.5px;
+      display: block;
+      background: #e9ebef;
+      border-radius: 2px;
+    }
+
+    main { padding: 17px 12px 30px; }
+
+    .heading {
+      margin: 1px 1px 14px;
+      font-size: 17px;
+      font-weight: 750;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 19px 11px;
+    }
+
+    /* Layout pattern: 1 full-width video, then 2 videos side by side */
+    .grid > article:nth-child(3n + 1) {
+      grid-column: 1 / -1;
+    }
+
+    .grid > article:nth-child(3n + 1) .thumb {
+      aspect-ratio: 16 / 9;
+    }
+
+    .thumb {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border: 1px solid #2b323e;
+      border-radius: 7px;
+      background: #202631;
+      box-shadow: 0 5px 14px rgba(0,0,0,.24);
+    }
+
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      transition: transform .25s;
+    }
+
+    .video-link:hover img { transform: scale(1.04); }
+
+    .thumb::after {
+      content: "";
+      position: absolute;
+      inset: 45% 0 0;
+      background: linear-gradient(transparent, rgba(0,0,0,.45));
+      pointer-events: none;
+    }
+
+    .play {
+      position: absolute;
+      z-index: 2;
+      top: 50%;
+      left: 50%;
+      width: 37px;
+      height: 37px;
+      display: grid;
+      place-items: center;
+      transform: translate(-50%,-50%);
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 50%;
+      background: rgba(10,12,16,.68);
+    }
+
+    .play::after {
+      content: "";
+      margin-left: 3px;
+      border-top: 6px solid transparent;
+      border-bottom: 6px solid transparent;
+      border-left: 9px solid white;
+    }
+
+    .download-btn {
+      width: 100%;
+      margin-top: 8px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 1px solid #343d4b;
+      border-radius: 5px;
+      background: linear-gradient(180deg,#252d39,#1b222c);
+      color: #f3f4f6;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .download-btn::before {
+      content: "↓";
+      color: #ff5364;
+      font-size: 15px;
+    }
+
+    .next-wrap {
+      padding: 25px 0 8px;
+      text-align: center;
+    }
+
+    .next-btn {
+      display: inline-block;
+      min-width: 145px;
+      padding: 12px 30px;
+      border-radius: 6px;
+      background: #e83246;
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .8px;
+    }
+
+
+    /* Dynamic landing themes: random on refresh, then rotate automatically */
+    .app, .header, .thumb, .download-btn, .next-btn, .logo {
+      transition: background .55s ease, color .55s ease, border-color .55s ease,
+                  box-shadow .55s ease, border-radius .55s ease, transform .55s ease;
+    }
+
+    body.theme-neon { background:#050812; }
+    body.theme-neon .app { background:#0b1020; }
+    body.theme-neon .header { background:rgba(8,13,29,.97); border-color:#273b68; }
+    body.theme-neon .thumb { border:1px solid #3d5b9a; border-radius:14px; box-shadow:0 0 18px #2361b455; }
+    body.theme-neon .download-btn { background:linear-gradient(120deg,#173d75,#21134f); border-color:#4778c5; border-radius:10px; }
+    body.theme-neon .next-btn { background:linear-gradient(100deg,#0878d1,#7545d8); border-radius:30px; }
+
+    body.theme-red { background:#100609; }
+    body.theme-red .app { background:#1b0d12; }
+    body.theme-red .header { background:rgba(31,10,17,.97); border-color:#5a2633; }
+    body.theme-red .thumb { border:2px solid #8f293c; border-radius:3px; box-shadow:0 7px 18px #0008; }
+    body.theme-red .download-btn { background:linear-gradient(180deg,#642033,#35121d); border-color:#9d3c51; border-radius:3px; }
+    body.theme-red .next-btn { background:#bd263e; border-radius:3px; }
+
+    body.theme-glass { background:#071312; }
+    body.theme-glass .app { background:#10201e; }
+    body.theme-glass .header { background:rgba(15,38,34,.88); border-color:#315d50; }
+    body.theme-glass .thumb { border:1px solid #5a9b83; border-radius:18px; box-shadow:0 8px 25px #0007; }
+    body.theme-glass .download-btn { background:linear-gradient(135deg,#285e50,#183a35); border-color:#568c78; border-radius:18px; }
+    body.theme-glass .next-btn { background:linear-gradient(100deg,#25866d,#1e5d70); border-radius:22px; }
+
+    body.theme-violet { background:#0c0716; }
+    body.theme-violet .app { background:#171027; }
+    body.theme-violet .header { background:rgba(25,15,43,.97); border-color:#49346b; }
+    body.theme-violet .thumb { border:1px solid #7455a8; border-radius:11px; box-shadow:0 8px 20px #0008; }
+    body.theme-violet .download-btn { background:linear-gradient(120deg,#49306f,#282047); border-color:#7659a7; border-radius:8px; }
+    body.theme-violet .next-btn { background:linear-gradient(100deg,#7446bb,#b23e85); border-radius:8px; }
+
+    body.theme-light { background:#e8edf4; color:#202735; }
+    body.theme-light .app { background:#f7f9fc; color:#202735; box-shadow:0 0 30px #18243a22; }
+    body.theme-light .header { background:rgba(255,255,255,.96); border-color:#dce2eb; }
+    body.theme-light .logo { color:#202735; }
+    body.theme-light .heading { color:#202735; }
+    body.theme-light .thumb { border:1px solid #d5dce7; border-radius:12px; box-shadow:0 5px 16px #24344a20; }
+    body.theme-light .download-btn { background:linear-gradient(180deg,#fff,#e9eef5); color:#263449; border-color:#d0d9e5; border-radius:8px; }
+    body.theme-light .next-btn { background:#e83246; border-radius:8px; }
+
+    @media (min-width: 700px) {
+      body { padding: 0px 0; }
+      .app {
+        min-height: calc(100vh - 36px);
+        overflow: hidden;
+        border-radius: 0px;
+      }
+    }
+
+    @media (max-width: 350px) {
+      main { padding-right: 9px; padding-left: 9px; }
+      .grid { gap: 15px 8px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="top">
+        <div class="logo"><span>XINE</span>HUB</div>
+        <div class="fake-hamburger" aria-label="Menu" title="Menu">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="heading">Latest videos</div>
+
+      <section class="grid" aria-label="ভিডিও তালিকা">
+        <article>
+          <a class="video-link" data-global-link href="#">
+            <div class="thumb">
+              <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiutIOoxPDdLz7FcpUaAqg6hd21mUIQ2w3QK_rR_HwnYlH7lsIkJKdA10VNJjciaa-l87KqqvNjglSmeZvb2GcXPcyHCWB1H_PfSMBZlku9IULPptALfFIVYo065I7mpNp5bBQwBxnwEkD6h_kwtI9RVaPmdmfWtM66TMqsQig2Y4hWoO_D6tRLBItC0wI/s352/1%20(9).webp" alt="ভিডিও থাম্বনেইল" loading="lazy">
+              <span class="play"></span>
+            </div>
+          </a>
+          <a class="download-btn" data-global-link href="#">DOWNLOAD</a>
+        </article>
+
+        <article>
+          <a class="video-link" data-global-link href="#">
+            <div class="thumb">
+              <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhKsggAV5jGoznIQifKCO0_EyFP3KvWci3i-vI1n0UzJBNr3dOAaRka1Vng9f99yn3rJ4FavIoPeEHp12knhDPspfcHB0AjGheK9L5H028Bt4uZxLNmW-B3zW1FLHP_KRrIYBs9vWry8hv89sgKcmYGBTzw2jMPU9si1Juty8biE30scVpxrVbv89tgymg/s368/m.webp" alt="ভিডিও থাম্বনেইল" loading="lazy">
+              <span class="play"></span>
+            </div>
+          </a>
+          <a class="download-btn" data-global-link href="#">DOWNLOAD</a>
+        </article>
+
+        
+        
+        
+                <article>
+          <a class="video-link" data-global-link href="#">
+            <div class="thumb">
+              <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjTVNXM8XtMXCCGnCHvkeflFIlf66_YOxb0o-ikB4-T62grm_BBj5UD2NgghbynBSRMe9Fwts-F6cB8-nbR-DCyOVW8A5btgLJ2YElSDzMX_AbC8F3Vk6OtCP8QMdO6wvAjF2r9D5dViwX7hT_5dAM_q9CSkFwEoTEi_4ijN30gJmV_t7w_btH4_Cjb77o/s368/1%20(7).webp" alt="ভিডিও থাম্বনেইল" loading="lazy">
+              <span class="play"></span>
+            </div>
+          </a>
+          <a class="download-btn" data-global-link href="#">DOWNLOAD</a>
+        </article>
+        
+        
+        
+        
+                <article>
+          <a class="video-link" data-global-link href="#">
+            <div class="thumb">
+              <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjUIN2p3oZdYDgMVv4bnPoqA7WRxBuPuxN3tZ-hwpuIZJaItFdAXuHa-8DxtUslTU5QnI_8sL9tzldK9j8YhCWRof17TiVJ_8wrwCt3Ut8rSeopn8D18k7F7xwFZSvbYYnl__IeemQDmmFWIzojzdxKCOyFAwBo8koYNPy_zH1ZMZkBzpCNojRpCckSVeI/s352/1%20(4).webp" alt="ভিডিও থাম্বনেইল" loading="lazy">
+              <span class="play"></span>
+            </div>
+          </a>
+          <a class="download-btn" data-global-link href="#">DOWNLOAD</a>
+        </article>
+        
+        
+        
+        
+                <article>
+          <a class="video-link" data-global-link href="#">
+            <div class="thumb">
+              <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhmmUizSu0b4zdGEbPk2-bIHTOfvm90QZjOepleLZhtbexyw1KeoRMk8jtGJN8dMleMbqlSnj2lf6dqqHTNzagRV1s5xfGa70eAZnGbv9iNQQcYHlIHoSkG7fwscphKR9z47LPfAxgZWypwZMd7KSusBjLpZ-ijKMy7LiD806txugx5iaJjFTd-s5a9Z1Q/s352/j.webp" alt="ভিডিও থাম্বনেইল" loading="lazy">
+              <span class="play"></span>
+            </div>
+          </a>
+          <a class="download-btn" data-global-link href="#">DOWNLOAD</a>
+        </article>
+        
+        
+        
+                <article>
+          <a class="video-link" data-global-link href="#">
+            <div class="thumb">
+              <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgjlasQMBhFtEZ6STbzKc6RQf_Vr9LvCACamtKgEqHoblr8d01US_nHSJcNKfqJ6GjFx8YFXt-Ymx6pSola-qdMyROxOycWyUIg_APdKKHAYaifpMceezk9bbX9HfTOPtQGV-ryUPATsNC52EQuvOhH_2VhGsVVEfYuWj6TVU9gzJH81F_LCc4-7AzlnSg/s640/i.webp" alt="ভিডিও থাম্বনেইল" loading="lazy">
+              <span class="play"></span>
+            </div>
+          </a>
+          <a class="download-btn" data-global-link href="#">DOWNLOAD</a>
+        </article>
+        
+        
+                <article>
+          <a class="video-link" data-global-link href="#">
+            <div class="thumb">
+              <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjlIUjgMq7FvZD0axk0pZFqdtB2C-ZfaWxpbHku4pfk9oAf8daE016Q31QtE8kMq2i8d-pIQqKcGSB81yXpTxFilbL4kY2ExDWdfhxv_0QomacSomkTHF4525qWiuYFlNlwXpQ5ya7TsYx1Mzxm_mzuAXiFAkrxiXcjQBlNoSoerHoNnn1iS50faDTxd5c/s640/e.webp" alt="ভিডিও থাম্বনেইল" loading="lazy">
+              <span class="play"></span>
+            </div>
+          </a>
+          <a class="download-btn" data-global-link href="#">DOWNLOAD</a>
+        </article>
+        
+        
+        
+                <article>
+          <a class="video-link" data-global-link href="#">
+            <div class="thumb">
+              <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh7aZltk-Ih1QXimWFmqLJ73tOY7uLpR1-vrHCxNe7tE3ZuuhwyMKoXTQjjU0xuI7CpRPApHXU50Nw54oincO14hCQhQGthU8_C6DozQBen0tVVT2wwxeeDOt7XgLCf6qv8KlehX3k4f-5T3HPBeehAwA4BtNqWbh7CRj0MLNv1BV7b6UpkgDqzlcbbh7s/s640/d.webp" alt="ভিডিও থাম্বনেইল" loading="lazy">
+              <span class="play"></span>
+            </div>
+          </a>
+          <a class="download-btn" data-global-link href="#">DOWNLOAD</a>
+        </article>
+        
+        
+                <article>
+          <a class="video-link" data-global-link href="#">
+            <div class="thumb">
+              <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj7PpsTyYIOhD-j8uV6vPEIB1n1RfW8vy7t6SCUdnKAI_6H80epKbZIncuX6sGUfWJDTqA7yoqFtsmOz8zF_OCKF0W_HXdTFvb8Xeyt1kqRaaNRJeKBGDBsTIVdDrNQ05-9yqOg-cVtxCj-r2iTqpRmbxN6D0EGJIQdkS8UM-gWSC5q3LaEE1GUPQIBaiA/s640/c.webp" alt="ভিডিও থাম্বনেইল" loading="lazy">
+              <span class="play"></span>
+            </div>
+          </a>
+          <a class="download-btn" data-global-link href="#">DOWNLOAD</a>
+        </article>
+        
+        
+        
+        
+                <article>
+          <a class="video-link" data-global-link href="#">
+            <div class="thumb">
+              <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhEOQPGtaTbUXn_mi8NFYg0wdjEPqeMvsidFLAaxq_4zIb16KdNMRxB5PvL6rNjot-MowYI91d9hbJrWUO9QZgGfMhqTG6jhFwqXdby97QqCEi5HgvvYXjUouFGv2I8x7-eEo_asszVBA4WcEsvnKcKnm6gPJ1vycXE44d3DJ6i3mzZ7504cjy7I1fAiyM/s640/6059.webp" alt="ভিডিও থাম্বনেইল" loading="lazy">
+              <span class="play"></span>
+            </div>
+          </a>
+          <a class="download-btn" data-global-link href="#">DOWNLOAD</a>
+        </article>
+        
+        
+        
+        
+        
+        
+        
+        
+        <article>
+          <a class="video-link" data-global-link href="#">
+            <div class="thumb">
+              <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhvUslstCW7aZH1lLbXiZC4m39kvptzgwpiZpCr53P4ZxeWfMTfXBAtEN9QorSJfKhIHkjVy5aQmL9Vm3qdxmf2DSz9pJiO26C9guQjCJUJtAqaPiqf9T4IQfbBud_OemfQIm9pvRvTBMJ3pslKANv66OkclXhzVMC8ZP1YsUV_Uagn7pGtggC3F9rWVCk/s640/5549.webp" alt="ভিডিও থাম্বনেইল" loading="lazy">
+              <span class="play"></span>
+            </div>
+          </a>
+          <a class="download-btn" data-global-link href="#">DOWNLOAD</a>
+        </article>
+
+        <article>
+          <a class="video-link" data-global-link href="#">
+            <div class="thumb">
+              <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgSh75hfsbQGxog3IGt88Q6J80Ell1-jAdpetzQOMnXq0jc9AlNFOFKpmr6RhJVC054s9y9C0YyE4oDcMfeNQKhn-cDwzoZrYstu021t_ZTth_m7cxCakBfA908XmQWwTrq_MhMNJVREH9_8jDI5fdpkmkj5OwRQ4CpS6bnKC33iyT3fJK7nlhVJT1AelM/s640/l.webp" alt="ভিডিও থাম্বনেইল" loading="lazy">
+              <span class="play"></span>
+            </div>
+          </a>
+          <a class="download-btn" data-global-link href="#">DOWNLOAD</a>
+        </article>
+
+        <article>
+          <a class="video-link" data-global-link href="#">
+            <div class="thumb">
+              <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjFIU8MPXpvL0hMQCMXf63wZXG6vEokinh3un0Nfh0onOZoqImj16kZh9mjJbCzzwr97jMsDzu899b_J5e4IeJS6RNSSUT1uPH_EjHmcdutBsBdC7VxWuzNQH3izWy9kX0YILFeE7REzTJYln2o4iWtJvdQZSSQLX5Imo0d4zRQUXaR9SAkzEfhPuoXQtY/s640/5186.webp" alt="ভিডিও থাম্বনেইল" loading="lazy">
+              <span class="play"></span>
+            </div>
+          </a>
+          <a class="download-btn" data-global-link href="#">DOWNLOAD</a>
+        </article>
+
+        <article>
+          <a class="video-link" data-global-link href="#">
+            <div class="thumb">
+              <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj1-Cq0_QisNDMr0UKtT-vg8iiPGsVSc6cWg-b-Fbuf56Bif-OQji_6iy9vipuYT-2bHsGiZdFUU2LgJJQoSUCwBvVRMnNfyWnRVyHDayN-icDf9LE2R-aL4M10olBAsIO56iurRfyBmI_SqPoAjdntguxT8zp5CwjW-BMNhqLaYBjUBwdqOcuiCRjQAF0/s640/5505.webp" alt="ভিডিও থাম্বনেইল" loading="lazy">
+              <span class="play"></span>
+            </div>
+          </a>
+          <a class="download-btn" data-global-link href="#">DOWNLOAD</a>
+        </article>
+
+        <article>
+          <a class="video-link" data-global-link href="#">
+            <div class="thumb">
+              <img src="https://ic-nss.flixcdn.com/a/ZGY2NTFmZjlkMzUxNjNkOTQ1NWVhNTZlZjM3ZTVlZDM/webp%2Cs%28w%3A352%2Ch%3A220%29/xc/4T/4TtIcn/frame/original/14.jpg" alt="ভিডিও থাম্বনেইল" loading="lazy">
+              <span class="play"></span>
+            </div>
+          </a>
+          <a class="download-btn" data-global-link href="#">DOWNLOAD</a>
+        </article>
+
+        <article>
+          <a class="video-link" data-global-link href="#">
+            <div class="thumb">
+              <img src="https://ic-nss.flixcdn.com/a/MTM2NDEwNzdjZGQ4Zjg5OGMzMzhlODcyOTNkZWJmOGQ/webp%2Cs%28w%3A352%2Ch%3A220%29/video/7h/7hkqHH/screen/000-Ws9.jpg" alt="ভিডিও থাম্বনেইল" loading="lazy">
+              <span class="play"></span>
+            </div>
+          </a>
+          <a class="download-btn" data-global-link href="#">DOWNLOAD</a>
+        </article>
+      </section>
+
+      <div class="next-wrap">
+        <a class="next-btn" data-global-link href="#">NEXT →</a>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // সব Thumbnail, DOWNLOAD ও NEXT বাটনের জন্য একই লিংক দিন।
+    const GLOBAL_LINK = "https://rtgytryrtytryrtyrt.blogspot.com/";
+
+    document.querySelectorAll("[data-global-link]").forEach(link => {
+      link.href = GLOBAL_LINK;
+      link.removeAttribute("target");
+      link.removeAttribute("rel");
+    });
+
+    // প্রতিবার পেজ খুললে একটি random theme শুরু হবে; এরপর ৮ সেকেন্ড পরপর বদলাবে।
+    const landingThemes = ["theme-neon", "theme-red", "theme-glass", "theme-violet", "theme-light"];
+    let activeThemeIndex = Math.floor(Math.random() * landingThemes.length);
+
+    function showLandingTheme(index) {
+      document.body.classList.remove(...landingThemes);
+      document.body.classList.add(landingThemes[index]);
+    }
+
+    showLandingTheme(activeThemeIndex);
+    setInterval(() => {
+      activeThemeIndex = (activeThemeIndex + 1) % landingThemes.length;
+      showLandingTheme(activeThemeIndex);
+    }, 8000);
+
+    // HTML-এ থাকা ছবিগুলো সংগ্রহ করে duplicate URL বাদ দেওয়া হচ্ছে।
+    const thumbnailImages = Array.from(document.querySelectorAll(".thumb img"));
+    const uniqueImageURLs = [...new Set(thumbnailImages.map(img => img.src))];
+
+    // প্রতিবার Refresh-এ ছবির ক্রম random হবে, কিন্তু একই পেজে duplicate হবে না।
+    const shuffledImages = [...uniqueImageURLs];
+    for (let i = shuffledImages.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffledImages[i], shuffledImages[j]] = [shuffledImages[j], shuffledImages[i]];
+    }
+
+    thumbnailImages.forEach((img, index) => {
+      if (shuffledImages[index]) img.src = shuffledImages[index];
+    });
+  </script>  
 </body>
+    
 </html>
